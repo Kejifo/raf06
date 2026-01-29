@@ -1,0 +1,36 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<h1>Realizar pedido</h1>
+<p>Seleccione el producto y pulse "Pedir" para iniciar el proceso de venta.</p>
+<h3>O ingrese el SKU manualmente</h3>
+<form method="post" action="{% url 'producto_por_sku' %}">
+    {% csrf_token %}
+    {{ sku_form.as_p }}
+    <button type="submit">Buscar SKU</button>
+</form>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Nombre</th>
+            <th>Stock</th>
+            <th>Precio estimado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in registros %}
+        <tr>
+            <td>{{ r.registro.sku }}</td>
+            <td>{{ r.registro.nombre }}</td>
+            <td>{{ r.registro.stock_actual }}</td>
+            <td>{% if r.last_precio %}{{ r.last_precio }}{% else %}-{% endif %}</td>
+            <td><a href="{% url 'producto_pedir' r.registro.pk %}">Pedir</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No hay productos disponibles.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

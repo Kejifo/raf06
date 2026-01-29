@@ -1,0 +1,37 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<h1>Registro de Entradas</h1>
+<p><a href="{% url 'crear_entrada' %}">Agregar nueva entrada</a></p>
+<table>
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>SKU</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Costo</th>
+            <th>Porcentaje</th>
+            <th>Total a Vender</th>
+            <th>Notas</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in entradas %}
+        <tr>
+            <td>{{ e.fecha }}</td>
+            <td>{{ e.registro.sku }}</td>
+            <td>{{ e.registro.nombre }}</td>
+            <td>{{ e.cantidad }}</td>
+            <td>{{ e.costo }}</td>
+            
+            <td>{{ e.porcentaje }}%</td>
+            <td>{{ e.total_a_vender }}</td>
+            <td>{{ e.notas|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;">No hay entradas registradas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

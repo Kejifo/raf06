@@ -1,0 +1,25 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<div class="form-card">
+    {% if form.instance.pk %}
+        <h2>Editar Registro</h2>
+    {% else %}
+        <h2>Nuevo Registro</h2>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <h3>Datos del producto</h3>
+        {{ form.as_p }}
+        <h3 style="margin-top:1rem;">Editar última entrada</h3>
+        {{ entrada_form.management_form }}
+        {{ entrada_form.as_p }}
+        <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+            <button type="submit" name="overwrite_entry" class="btn btn-save">Sobrescribir última entrada</button>
+            {% if form.instance.pk %}
+            <button type="submit" name="delete_registro" value="1" class="btn btn-danger" onclick="return confirm('¿Eliminar registro y todas sus entradas? Esta acción no es reversible.');">Eliminar registro</button>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}

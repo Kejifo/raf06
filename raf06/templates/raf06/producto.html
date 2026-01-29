@@ -1,0 +1,16 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<h1>Producto: {{ registro.nombre }}</h1>
+<p>SKU: {{ registro.sku }}</p>
+<p>Stock actual: {{ registro.stock_actual }}</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if is_admin_view %}
+    <p><em>Vista administrador: puede editar el precio.</em></p>
+    {% endif %}
+    <button type="submit">Realizar pedido</button>
+</form>
+<p style="margin-top:1rem;"><a href="{% url 'crear' %}">Volver a Realizar Pedidos</a></p>
+{% endblock %}

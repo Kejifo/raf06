@@ -1,0 +1,45 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<h1>Lista de Pedidos</h1>
+<p><a href="{% url 'pedidos_export_pdf' %}">Exportar a PDF</a></p>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>SKU</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Total</th>
+            <th>Cliente (email)</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Método pago</th>
+            <th>Referencia</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in pedidos %}
+        <tr>
+            <td>{{ p.pk }}</td>
+            <td>{{ p.registro.sku }}</td>
+            <td>{{ p.registro.nombre }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>{{ p.precio_unitario }}</td>
+            <td>{{ p.total }}</td>
+            <td>{{ p.email }}</td>
+            <td>{{ p.telefono }}</td>
+            <td>{{ p.direccion }}</td>
+            <td>{{ p.get_metodo_pago_display }}</td>
+            <td>{{ p.referencia }}</td>
+            <td>{{ p.creado_en }}</td>
+            <td><a href="{% url 'pedido_export_pdf' p.pk %}">Exportar PDF</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="12">No hay pedidos registrados.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Nueva Entrada de Producto</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>-- Ingrese un nuevo producto o seleccione por Código SKU --</p>
+        <p>
+            {{ form.sku.label_tag }}<br>
+            {{ form.sku }}
+            {% if registros %}
+            <datalist id="sku_list">
+                {% for r in registros %}
+                <option value="{{ r.sku }}">{{ r.nombre }}</option>
+                {% endfor %}
+            </datalist>
+            {% endif %}
+        </p>
+        <p>
+            {{ form.nuevo_nombre.label_tag }}<br>
+            {{ form.nuevo_nombre }}
+        </p>
+        <p>
+            {{ form.cantidad.label_tag }}<br>
+            {{ form.cantidad }}
+        </p>
+        <p>
+            {{ form.costo.label_tag }}<br>
+            {{ form.costo }}
+        </p>
+        <p>
+            {{ form.porcentaje.label_tag }}<br>
+            {{ form.porcentaje }}
+        </p>
+        <p><strong>Total a vender (estimado):</strong> <span id="total_a_vender_display">{{ form.instance.total_a_vender }}</span></p>
+        <p>
+            {{ form.notas.label_tag }}<br>
+            {{ form.notas }}
+        </p>
+        <button type="submit" class="btn btn-save">Registrar Entrada</button>
+    </form>
+</div>
+<script>
+// Calcular y mostrar total a vender en tiempo real
+function computeTotal(){
+    const costo = parseFloat(document.querySelector('[name="costo"]').value || 0);
+    const pct = parseFloat(document.querySelector('[name="porcentaje"]').value || 0);
+    const total = (costo * (1 + (pct/100))).toFixed(2);
+    document.getElementById('total_a_vender_display').innerText = isNaN(total) ? '0.00' : total;
+}
+document.addEventListener('DOMContentLoaded', function(){
+    const costoEl = document.querySelector('[name="costo"]');
+    const pctEl = document.querySelector('[name="porcentaje"]');
+    if(costoEl) costoEl.addEventListener('input', computeTotal);
+    if(pctEl) pctEl.addEventListener('input', computeTotal);
+    computeTotal();
+});
+</script>
+{% endblock %}

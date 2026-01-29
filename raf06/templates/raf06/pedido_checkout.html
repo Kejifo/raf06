@@ -1,0 +1,64 @@
+{% extends 'raf06/base.html' %}
+
+{% block content %}
+<h1>Confirmar pedido: {{ registro.nombre }} ({{ temp.cantidad }})</h1>
+<p>Precio unitario: {{ temp.precio_unitario }}</p>
+<hr>
+<form method="post" id="checkout-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div id="payment-details" style="border:1px solid #1a9234;padding:10px;margin:10px 0;display:none">
+        <p id="pago_movil_details">Pago Móvil — tlfn: 0412-0000000 Banco: Banesco C.I.: 0000000000</p>
+        <p id="binance_details">Binance — Dirección Trc20: 9132eujksadasjd</p>
+        <p id="efectivo_details">Efectivo — No se requieren datos adicionales</p>
+    </div>
+    <button type="submit">Enviar pedido</button>
+    <a href="{% url 'producto_pedir' registro.pk %}" class="btn">Volver</a>
+</form>
+
+<script>
+(function(){
+    const metodoField = document.querySelector('[name="metodo_pago"]');
+    const details = document.getElementById('payment-details');
+    const pagoMovil = document.getElementById('pago_movil_details');
+    const binance = document.getElementById('binance_details');
+    const efectivo = document.getElementById('efectivo_details');
+
+    function updateDetails(){
+        const val = metodoField.value;
+        details.style.display = val ? 'block' : 'none';
+        pagoMovil.style.display = 'none';
+        binance.style.display = 'none';
+        efectivo.style.display = 'none';
+        if(val === 'pago_movil') pagoMovil.style.display = 'block';
+        if(val === 'binance') binance.style.display = 'block';
+        if(val === 'efectivo') efectivo.style.display = 'block';
+    }
+
+    if(metodoField){
+        metodoField.addEventListener('change', updateDetails);
+        updateDetails();
+    }
+})();
+</script>
+
+<script>
+// Ocultar campo referencia cuando el método es efectivo
+document.addEventListener('DOMContentLoaded', function(){
+    const metodo = document.querySelector('[name="metodo_pago"]');
+    const refFieldWrapper = document.querySelector('[name="referencia"]') ? document.querySelector('[name="referencia"]').closest('p') : null;
+    function toggleRef(){
+        if(!metodo || !refFieldWrapper) return;
+        if(metodo.value === 'efectivo'){
+            refFieldWrapper.style.display = 'none';
+            // quitar required si existe
+            const refInput = document.querySelector('[name="referencia"]'); if(refInput) refInput.value = '';
+        } else {
+            refFieldWrapper.style.display = '';
+        }
+    }
+    if(metodo){ metodo.addEventListener('change', toggleRef); toggleRef(); }
+});
+</script>
+
+{% endblock %}
